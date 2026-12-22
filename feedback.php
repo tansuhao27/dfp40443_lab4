@@ -15,6 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  if ($name === '' || mb_strlen($name) > 50) {
  $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
  }
+ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+ $errors[] = 'Masukkan alamat e-mel yang sah.';
+ }
  if (!is_int($rating)) {
  $errors[] = 'Beri penilaian dari 1 hingga 5.';
  }
